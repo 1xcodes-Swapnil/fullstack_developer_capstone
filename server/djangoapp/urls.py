@@ -1,18 +1,18 @@
-# Uncomment the imports before you add the code
-# from django.urls import path
-from django.conf.urls.static import static
-from django.conf import settings
-# from . import views
+from django.contrib import admin
+from django.urls import path, include
+from django.views.generic import TemplateView
 
-app_name = 'djangoapp'
 urlpatterns = [
-    # # path for registration
+    path('admin/', admin.site.urls),
 
-    # path for login
-    # path(route='login', view=views.login_user, name='login'),
+    # Django API routes
+    path('djangoapp/', include('djangoapp.urls')),
 
-    # path for dealer reviews view
+    # React login page
+    path(route='register', view=views.registration, name='register'),
+    path('login/', TemplateView.as_view(template_name='index.html')),
+    path(route='logout', view=views.logout_view, name='logout'),
 
-    # path for add a review view
-
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    path('about/', TemplateView.as_view(template_name='About.html')),
+    path('contact/', TemplateView.as_view(template_name='Contact.html')),
+]
